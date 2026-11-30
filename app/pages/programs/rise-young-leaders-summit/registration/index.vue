@@ -222,14 +222,14 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <div class="mx-auto max-w-xl">
       <div class="mb-6">
         <NuxtImg
-          src="/images/rise-young-leaders/2026/banner_ryls.jpg"
-          alt="Rise Young Leaders Summit Japan 2026 banner"
+          src="/images/rise-young-leaders/2027/banner_ryls.jpeg"
+          alt="Rise Young Leaders Summit Japan 2027 banner"
           class="w-full rounded-xl object-cover max-h-64 md:max-h-80"
         />
       </div>
       <header class="space-y-3 my-8">
         <h1 class="text-2xl md:text-3xl font-semibold mb-6">
-          Rise Young Leaders Summit Japan 2026 - International Climate Change Leadership Forum
+          Rise Young Leaders Summit Japan 2027 - International Climate Change Leadership Forum
         </h1>
         <div class="text-sm space-y-2">
           Hello Rise Peeps, please fill out this form with accurate information and make sure you have a good internet connection.
@@ -326,7 +326,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </UFormField>
 
         <div class="space-y-3">
-          <UFormField label="Where did you find out about the Rise Young Leaders Summit 2026 program?" name="discoverSource" required>
+          <UFormField label="Where did you find out about the Rise Young Leaders Summit 2027 program?" name="discoverSource" required>
             <URadioGroup
               v-model="state.discoverSource"
               :items="DISCOVER_SOURCES"

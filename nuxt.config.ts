@@ -35,6 +35,11 @@ export default defineNuxtConfig({
     enabled: false
   },
 
+  // These routes fetch live API data during SSR, so their status cannot be checked offline.
+  linkChecker: {
+    excludeLinks: ['/', '/academy', '/academy/**', '/opportunities', '/opportunities/**']
+  },
+
   ui: {
     experimental: {
       componentDetection: true
@@ -47,7 +52,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseUrl: '',
+      apiBaseUrl: 'https://api.risesocial.org',
       partykitHost: '',
       midtransMode: process.env.MIDTRANS_MODE || 'SANDBOX',
       midtransClientKey:

@@ -75,8 +75,8 @@ const onNext = async () => {
     <div class="mx-auto max-w-xl">
       <div class="mb-6">
         <NuxtImg
-          src="/images/rise-young-leaders/2026/banner_ryls.jpg"
-          alt="Rise Young Leaders Summit Japan 2026 banner"
+          src="/images/rise-young-leaders/2027/banner_ryls.jpeg"
+          alt="Rise Young Leaders Summit Japan 2027 banner"
           class="w-full rounded-xl object-cover max-h-64 md:max-h-80"
         />
       </div>
@@ -94,7 +94,7 @@ const onNext = async () => {
       <div class="space-y-2">
         <div class="font-semibold">
           Please submit your essay here:
-          <a href="https://s.id/EssaySubmissionRYLS26" class="underline text-primary" target="_blank">https://s.id/EssaySubmissionRYLS26</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNPmTTl85ToDluNzDPcLha2cMU2IS0R-X2Usi0qssWiAzRMA/viewform?usp=publish-editor" class="underline text-primary" target="_blank" rel="noopener noreferrer">Essay Submission Form</a>
         </div>
         <div class="text-sm text-muted">
           If you have questions or concerns, contact us at

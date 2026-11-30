@@ -21,7 +21,7 @@ onMounted(() => {
     customData: {
       content_name: isFullyFunded ? 'Fully Funded' : 'Self Funded',
       content_category: 'RYLS Registration',
-      value: isFullyFunded ? 15 : 750,
+      value: isFullyFunded ? 10 : 950,
       currency: 'USD'
     },
     userData: {
@@ -53,7 +53,7 @@ function onBack() {
       </h1>
       <div class="space-y-3">
         <p class="text-sm text-gray-600">
-          Thank you for registering for Rise Young Leaders Summit Japan 2026.
+          Thank you for registering for Rise Young Leaders Summit Japan 2027.
         </p>
         <p class="text-sm text-gray-600">
           If you have questions or concerns, contact us at risesocial.official@gmail.com.

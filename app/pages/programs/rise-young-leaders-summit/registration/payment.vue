@@ -278,8 +278,8 @@ const onSubmit = async () => {
 
       <div class="mb-6">
         <NuxtImg
-          src="/images/rise-young-leaders/2026/banner_ryls.jpg"
-          alt="Rise Young Leaders Summit Japan 2026 banner"
+          src="/images/rise-young-leaders/2027/banner_ryls.jpeg"
+          alt="Rise Young Leaders Summit Japan 2027 banner"
           class="w-full rounded-xl object-cover max-h-64 md:max-h-80"
         />
       </div>
@@ -302,7 +302,7 @@ const onSubmit = async () => {
           }}</span>
         </p>
         <p class="font-bold text-lg">
-          {{ store.getStep1Data.scholarshipType === 'FULLY_FUNDED' ? '$10' : '$800' }}
+          {{ store.getStep1Data.scholarshipType === 'FULLY_FUNDED' ? '$10' : '$950' }}
         </p>
       </div>
 

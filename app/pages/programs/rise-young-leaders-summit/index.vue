@@ -26,12 +26,6 @@ try {
 }
 const { trackMetaEvent } = useMetaTracking({ pixelProxy: metaPixelProxy })
 
-const scrollToSection = (id: string) => {
-  if (import.meta.client) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
-
 const galleryImages = [
   'DSCF0345 1.jpg',
   'IMG_2075 1.jpg',
@@ -166,27 +160,6 @@ const speakers: RylsSpeaker[] = [
   }
 ]
 
-async function handleRegisterButton(packageType: string) {
-  capturePostHogEvent('ryls.registration_cta_clicked', {
-    package_type: packageType,
-    page: 'ryls_landing'
-  })
-
-  void trackMetaEvent({
-    eventName: 'RYLSRegisterClick',
-    customData: {
-      content_name: packageType,
-      content_category: 'RYLS Registration'
-    }
-  })
-
-  await navigateTo('https://risesocial.org/programs/rise-young-leaders-summit/registration', {
-    open: {
-      target: '_blank'
-    }
-  })
-}
-
 async function handleGuidebookButton() {
   void trackMetaEvent({
     eventName: 'RYLSGuidebookClick',
@@ -197,7 +170,7 @@ async function handleGuidebookButton() {
   })
 
   await navigateTo(
-    'https://drive.google.com/drive/folders/1oWVXmlb5uHuJjh3WGe0tMpigNQAM519n?usp=drive_link',
+    'https://drive.google.com/drive/folders/1MTdzw-5wAZutOo16MObPyhqx2_UXSF_g?usp=sharing',
     {
       open: {
         target: '_blank'
@@ -254,17 +227,17 @@ const pricingBenefits = {
     <!-- Hero Section -->
     <section class="bg-white py-24 lg:py-12 lg:pt-24 overflow-x-clip overflow-y-visible">
       <UContainer class="relative">
-        <div class="flex flex-col-reverse lg:flex-row gap-12 items-stretch">
-          <div class="flex-1 pt-24 space-y-6 lg:space-y-8 text-center lg:text-left">
+        <div class="flex flex-col-reverse lg:flex-row gap-28 lg:gap-12 items-stretch">
+          <div class="flex-1 pt-8 space-y-6 lg:space-y-8 text-center lg:text-left">
             <h2 class="text-xl text-slate-700 font-semibold">
               International Climate Change Leadership Forum
             </h2>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
-              Rise Young Leaders Summit Japan 2026
+              Rise Young Leaders Summit Japan 2027
             </h1>
             <div class="space-y-4 leading-relaxed">
               <p>
-                <span class="font-bold">Rise Young Leaders Summit Japan 2026</span> is an
+                <span class="font-bold">Rise Young Leaders Summit Japan 2027</span> is an
                 international forum by <span class="font-bold">Rise Social</span> to empower young
                 changemakers to gain insight into global challenges, connect sustainability with
                 economic growth, and turn bold ideas into real, impactful projects. Brings together
@@ -272,13 +245,17 @@ const pricingBenefits = {
                 collaborate, learn, and lead.
               </p>
             </div>
-            <div>
+            <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-3">
+              <span class="font-semibold text-slate-700">Special visit to:</span>
+              <img src="/images/yokohama_expo_2027.png" alt="Green Expo Yokohama 2027" class="h-20 max-w-full object-contain">
+            </div>
+            <div class="pt-4 lg:pt-0">
               <UButton
+                to="#scholarship"
                 size="lg"
-                class="bg-sky-400 text-white hover:bg-sky-400/90 text-base font-medium rounded-lg transition-colors cursor-pointer"
-                @click="scrollToSection('how-to-apply')"
+                class="text-base font-medium rounded-lg"
               >
-                Register Now
+                Apply Now
               </UButton>
             </div>
           </div>
@@ -568,7 +545,7 @@ const pricingBenefits = {
               <h3 class="text-xl font-bold">Competition</h3>
               <p class="text-base text-white/90">
                 Stand a chance to be one of
-                <span class="font-bold">two fully funded delegates</span>, selected through a
+                <span class="font-bold">fully funded delegates</span>, selected through a
                 compelling climate, economic & sustainable growth themed essay. In addition,
                 <span class="font-bold">25 outstanding applicants</span> will be granted
                 <span class="font-bold">partial and self-funded slots</span>, offering them the
@@ -577,7 +554,7 @@ const pricingBenefits = {
             </div>
           </div>
 
-          <!-- Mini Lecture Series (Bottom Left) -->
+          <!-- Workshops and Mini Lectures Series (Bottom Left) -->
           <div
             class="group flex flex-col lg:flex-row items-center justify-center bg-gradient-to-tr from-sky-400 to-sky-300 text-white rounded-xl lg:rounded-4xl overflow-hidden transition-all duration-300 shadow-subtle p-4"
           >
@@ -586,7 +563,7 @@ const pricingBenefits = {
             >
               <NuxtImg
                 src="/images/rise-young-leaders/2025/gallery/DSCF0340.jpg"
-                alt="Mini Lecture Series"
+                alt="Workshops and Mini Lectures Series"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 format="webp"
                 quality="80"
@@ -595,7 +572,7 @@ const pricingBenefits = {
               />
             </div>
             <div class="flex-1 flex flex-col items-center p-4 lg:p-6 gap-3">
-              <h3 class="text-xl font-bold">Mini Lecture Series</h3>
+              <h3 class="text-xl font-bold">Workshops and Mini Lectures Series</h3>
               <p class="text-base text-white/90">
                 All applicants will gain exclusive access to a
                 <span class="font-bold">virtual pre-summit lecture</span> led by renowned professors
@@ -791,7 +768,7 @@ const pricingBenefits = {
                   <UIcon name="i-heroicons-calendar-days-20-solid" class="size-6! text-muted" />
                   <span class="font-semibold">Application Deadline:</span>
                 </span>
-                <span>May 31, 2026</span>
+                <span>February 15, 2027</span>
               </p>
               <div class="flex flex-col sm:flex-row justify-center gap-4 py-2 w-full sm:w-auto">
                 <UButton
@@ -806,10 +783,10 @@ const pricingBenefits = {
                 </UButton>
                 <UButton
                   size="lg"
-                  class="w-full sm:w-auto justify-center"
-                  @click="handleRegisterButton('How to Apply')"
+                  to="/programs/rise-young-leaders-summit/registration"
+                  class="w-full sm:w-auto justify-center !text-white"
                 >
-                  Register Now
+                  Apply Now
                 </UButton>
               </div>
               <p class="italic">
@@ -845,7 +822,7 @@ const pricingBenefits = {
                 >
                   <UIcon name="i-ph-sparkle-bold" class="size-6!" />
                 </span>
-                <h3 class="text-2xl font-bold text-slate-900">2 Fully Funded ($10)</h3>
+                <h3 class="text-2xl font-bold text-slate-900">Fully Funded ($10)</h3>
               </div>
               <div>
                 <p class="text-base text-muted mt-2">
@@ -869,10 +846,10 @@ const pricingBenefits = {
               </ul>
               <UButton
                 size="lg"
-                class="mt-auto w-full sm:w-auto justify-center"
-                @click="handleRegisterButton('Fully Funded')"
+                to="/programs/rise-young-leaders-summit/registration"
+                class="mt-auto w-full sm:w-auto justify-center !text-white"
               >
-                Register Now
+                Apply Now
               </UButton>
             </div>
           </UCard>
@@ -912,7 +889,7 @@ const pricingBenefits = {
                   <span class="ml-4">{{ benefit }}</span>
                 </li>
                 <div class="py-2">
-                  <p class="text-base text-slate-800 font-semibold">With upgrade ($650):</p>
+                  <p class="text-base text-slate-800 font-semibold">With upgrade ($850):</p>
                 </div>
                 <li
                   v-for="benefit in pricingBenefits.partialFundedUpgrade"
@@ -928,10 +905,10 @@ const pricingBenefits = {
               </ul>
               <UButton
                 size="lg"
-                class="mt-auto w-full sm:w-auto justify-center"
-                @click="handleRegisterButton('Partial Funded')"
+                to="/programs/rise-young-leaders-summit/registration"
+                class="mt-auto w-full sm:w-auto justify-center !text-white"
               >
-                Register Now
+                Apply Now
               </UButton>
             </div>
           </UCard>
@@ -949,7 +926,7 @@ const pricingBenefits = {
                 >
                   <UIcon name="i-ph-trophy-bold" class="size-6!" />
                 </span>
-                <h3 class="text-2xl font-bold text-slate-900">10 Self Funded ($800)</h3>
+                <h3 class="text-2xl font-bold text-slate-900">10 Self Funded ($950)</h3>
               </div>
               <div>
                 <p class="text-base text-muted mt-2">
@@ -973,10 +950,10 @@ const pricingBenefits = {
               </ul>
               <UButton
                 size="lg"
-                class="mt-auto w-full sm:w-auto justify-center"
-                @click="handleRegisterButton('Self Funded')"
+                to="/programs/rise-young-leaders-summit/registration"
+                class="mt-auto w-full sm:w-auto justify-center !text-white"
               >
-                Register Now
+                Apply Now
               </UButton>
             </div>
           </UCard>
@@ -1000,14 +977,11 @@ const pricingBenefits = {
             class="aspect-[5/3] overflow-hidden rounded-lg cursor-pointer"
             @click="showLightbox(index)"
           >
-            <NuxtImg
+            <img
               :src="`/images/rise-young-leaders/2026/gallery/${image}`"
               :alt="`Gallery image ${index + 1}`"
               class="w-full h-full object-cover"
-              format="webp"
-              quality="80"
               loading="lazy"
-              densities="1x"
             />
           </div>
         </div>
@@ -1033,12 +1007,11 @@ const pricingBenefits = {
               <UIcon name="i-ph-caret-left-bold" class="size-6" />
             </button>
 
-            <NuxtImg
+            <img
               :src="currentLightboxSrc"
               alt="Rise Young Leaders Summit"
               class="max-h-[80vh] w-auto object-contain rounded-lg"
-              format="webp"
-            />
+            >
 
             <button
               type="button"
@@ -1060,6 +1033,26 @@ const pricingBenefits = {
           </div>
         </template>
       </UModal>
+    </section>
+
+    <!-- Previous Partners Section -->
+    <section class="py-12 lg:py-16 bg-white">
+      <UContainer>
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Previous Partners</h2>
+          <div class="w-24 h-1 bg-sky-400 mx-auto rounded-full mt-4" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-0 md:gap-4">
+          <img
+            v-for="number in 3"
+            :key="number"
+            :src="`/images/Logo Partners ${number}.png`"
+            :alt="`Previous partners, group ${number}`"
+            class="w-full h-auto"
+            loading="lazy"
+          >
+        </div>
+      </UContainer>
     </section>
 
     <!-- Hear from Our Alumni Section -->

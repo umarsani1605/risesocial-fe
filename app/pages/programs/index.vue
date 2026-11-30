@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 definePageMeta({
   layout: 'default'
 })
@@ -120,16 +119,16 @@ const testimonialsItems = [
         class="flex flex-col lg:flex-row w-full items-center gap-12 lg:gap-24 text-center justify-center"
       >
         <div class="space-y-2">
-          <div class="text-5xl lg:text-6xl font-bold text-primary">2,700+</div>
+          <div class="text-5xl lg:text-6xl font-bold text-primary">3,500+</div>
           <div class="text-base">Online program participants</div>
         </div>
         <div class="space-y-2">
-          <div class="text-5xl lg:text-6xl font-bold text-primary">5+</div>
+          <div class="text-5xl lg:text-6xl font-bold text-primary">14+</div>
           <div class="text-base">Countries and still counting</div>
         </div>
         <div class="space-y-2">
-          <div class="text-5xl lg:text-6xl font-bold text-primary">61+</div>
-          <div class="text-base">Trainees from 3 countries</div>
+          <div class="text-5xl lg:text-6xl font-bold text-primary">91+</div>
+          <div class="text-base">Trainees from 8 countries</div>
         </div>
       </div>
     </UPageSection>

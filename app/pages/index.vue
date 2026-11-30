@@ -11,21 +11,22 @@ const heroCategories = ['Sustainability', 'ESG', 'Renewable', 'Climate', 'Carbon
 
 const featuresItems = [
   {
-    title: 'AI Career Buddy',
+    title: 'Green Career Training',
     description:
-      'Personalized courses and jobs recommendation based on your search history, applications, CV, and employment background.',
-    icon: 'i-hugeicons-artificial-intelligence-04'
+      'Future-proof green skills training, expert-led online and onsite training to upgrade your green skills.',
+    icon: 'i-ph-plant'
   },
   {
-    title: 'Proposal & CV Builder',
-    description: "Need help to write your own resume and grants proposal? We've got your back!",
-    icon: 'i-ph-file-text-bold'
+    title: 'Career Preparation',
+    description:
+      'End-to-end career acceleration, premium development resources and personalized guidance.',
+    icon: 'i-ph-briefcase'
   },
   {
     title: 'Job Alert Emails',
     description:
       'Ensure you never miss out on valuable green opportunities—stay informed and ahead.',
-    icon: 'i-ph-envelope-bold'
+    icon: 'i-ph-envelope'
   }
 ]
 
@@ -50,18 +51,18 @@ const howItWorksSteps = [
   },
   {
     step: 4,
-    title: 'Track Your Application',
-    description: 'Track your application while finish more course and application.',
+    title: 'Start Your Green Career',
+    description: 'Unlock your green career on an international scale.',
     image: '/images/rise_step_4.png'
   }
 ]
 
 const ctaFeatures = [
-  'AI-powered job matching algorithm',
-  'Professional CV and cover letter builder',
-  'Real-time job alerts and notifications',
-  'Direct connection with green employers',
-  'Career development resources and guidance'
+  'Tailor-made curriculum to match industry need',
+  'Online and onsite green skill training to build your capacity',
+  'Weekly email to hundreds green job opportunities',
+  'Career development resources and guidance',
+  'Real time job alerts and notification'
 ]
 
 const testimonialsItems = [

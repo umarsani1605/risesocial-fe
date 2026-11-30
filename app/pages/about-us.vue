@@ -86,10 +86,10 @@ const teamMembersData = [
               Is a provider for future careers in the social and environmental fields, dedicated to
               empowering youth across Southeast Asia. We specialize in offering an extensive hub of
               resources, including grants, job opportunities, internships, scholarships, and more,
-              tailored specifically with an AI career buddy.
+              tailored specifically with a green curriculum.
             </p>
             <p class="text-lg text-muted">
-              We transformed from Gina Academy to Rise Social, we are committed to nurturing talent,
+              We transformed from Dise Academy to Rise Social, we are committed to nurturing talent,
               fostering innovation, and driving positive change in the social and environmental
               sectors.
             </p>

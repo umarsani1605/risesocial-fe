@@ -210,8 +210,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <div class="mx-auto max-w-xl">
       <div class="mb-6">
         <NuxtImg
-          src="/images/rise-young-leaders/2026/banner_ryls.jpg"
-          alt="Rise Young Leaders Summit Japan 2026 banner"
+          src="/images/rise-young-leaders/2027/banner_ryls.jpeg"
+          alt="Rise Young Leaders Summit Japan 2027 banner"
           class="w-full rounded-xl object-cover max-h-64 md:max-h-80"
         />
       </div>
