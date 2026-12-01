@@ -28,6 +28,39 @@ const form = reactive<WebsiteSettingsValues>({
 })
 const loading = ref(true)
 const saving = ref(false)
+const rylsLeadEnabled = ref<boolean | null>(null)
+const rylsLeadSaving = ref(false)
+const rylsTrackingEndpoint = '/admin/system/settings/ryls_meta_tracking'
+
+async function loadRylsTracking() {
+  try {
+    const res = await api<ApiResponse<{ value: { leadEnabled?: boolean } }>>(rylsTrackingEndpoint)
+    rylsLeadEnabled.value = res.data?.value?.leadEnabled !== false
+  } catch (error: unknown) {
+    if ((error as { status?: number })?.status === 404) {
+      rylsLeadEnabled.value = true
+      return
+    }
+    toast.add({ title: 'Could not load RYLS tracking settings', color: 'error' })
+  }
+}
+
+async function setRylsLeadEnabled(enabled: boolean) {
+  if (rylsLeadSaving.value) return
+  rylsLeadSaving.value = true
+  try {
+    await api(rylsTrackingEndpoint, {
+      method: 'PUT',
+      body: { value: { leadEnabled: enabled }, description: 'RYLS Meta tracking settings' }
+    })
+    rylsLeadEnabled.value = enabled
+    toast.add({ title: 'RYLS tracking setting saved', color: 'success' })
+  } catch (error: unknown) {
+    toast.add({ title: getApiErrorMessage(error), color: 'error' })
+  } finally {
+    rylsLeadSaving.value = false
+  }
+}
 
 async function loadKey<T>(key: string): Promise<T | null> {
   try {
@@ -55,7 +88,10 @@ async function load() {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  void load()
+  void loadRylsTracking()
+})
 
 async function onSubmit() {
   saving.value = true
@@ -101,8 +137,23 @@ async function onSubmit() {
       <USkeleton class="h-56 w-full" />
     </div>
 
+    <div v-if="!loading" class="border border-default rounded-lg">
+      <div class="px-6 py-4 border-b border-default">
+        <h2 class="font-medium">RYLS Tracking</h2>
+      </div>
+      <div class="p-6">
+        <USwitch
+          :model-value="rylsLeadEnabled ?? false"
+          :disabled="rylsLeadEnabled === null || rylsLeadSaving"
+          label="Prospect (Meta Lead)"
+          description="Send a Lead to Meta after the first RYLS contact form is saved."
+          @update:model-value="setRylsLeadEnabled"
+        />
+      </div>
+    </div>
+
     <UForm
-      v-else
+      v-if="!loading"
       :schema="websiteSettingsSchema"
       :state="form"
       class="space-y-6"

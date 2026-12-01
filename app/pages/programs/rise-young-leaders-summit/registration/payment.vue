@@ -229,7 +229,7 @@ const onSubmit = async () => {
 
     const scholarshipType = store.step1.scholarshipType
     void trackMetaEvent({
-      eventName: scholarshipType === 'FULLY_FUNDED' ? 'CompleteRegistrationStep2' : 'CompleteRegistrationStep3',
+      eventName: 'CompleteRegistrationStep2',
       customData: {
         content_name: getScholarshipLabel(),
         content_category: 'RYLS Registration'

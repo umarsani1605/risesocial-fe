@@ -6,31 +6,12 @@ useHead({ bodyAttrs: { class: 'ryls-blue-theme' } })
 
 const store = useRylsRegistration()
 const router = useRouter()
-const { trackMetaEvent } = useMetaTracking()
 
 if (!store.submissionCompleted || store.payment.status !== 'PAID') {
   router.push('/programs/rise-young-leaders-summit/registration')
 }
 
 onMounted(() => {
-  const [firstName, ...lastNameParts] = store.step1.fullName.trim().split(/\s+/)
-  const isFullyFunded = store.step1.scholarshipType === 'FULLY_FUNDED'
-
-  void trackMetaEvent({
-    eventName: 'Lead',
-    customData: {
-      content_name: isFullyFunded ? 'Fully Funded' : 'Self Funded',
-      content_category: 'RYLS Registration',
-      value: isFullyFunded ? 10 : 950,
-      currency: 'USD'
-    },
-    userData: {
-      email: store.step1.email,
-      phone: store.step1.whatsapp,
-      firstName,
-      lastName: lastNameParts.join(' ')
-    }
-  })
   store.setSubmissionCompleted(false)
 })
 

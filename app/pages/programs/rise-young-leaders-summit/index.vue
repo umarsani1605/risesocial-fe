@@ -26,6 +26,8 @@ try {
 }
 const { trackMetaEvent } = useMetaTracking({ pixelProxy: metaPixelProxy })
 
+onMounted(() => { getRylsLeadContext() })
+
 const galleryImages = [
   'DSCF0345 1.jpg',
   'IMG_2075 1.jpg',
