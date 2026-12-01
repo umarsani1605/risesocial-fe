@@ -155,7 +155,43 @@ export function formatPriceCompact(price: number): string {
   }).format(price)
 }
 
+/**
+ * PostHog properties for a failed API call (`api.request_failed`).
+ * No status means the browser got no readable response: network drop, server restart,
+ * or a proxy error without CORS headers. `browser_online` separates the user's network from ours.
+ */
+export function apiFailureProperties(input: {
+  request: string
+  method?: string
+  status?: number
+  error?: unknown
+  online?: boolean
+}) {
+  const path = input.request.startsWith('http') ? new URL(input.request).pathname : input.request.split('?')[0]
+
+  return {
+    kind: input.status ? 'server_error' : 'no_response',
+    method: (input.method ?? 'GET').toUpperCase(),
+    path,
+    status_code: input.status ?? null,
+    error_message: input.error instanceof Error ? input.error.message : null,
+    browser_online: input.online ?? null
+  }
+}
+
 export function getApiErrorMessage(error: unknown, fallback = 'An error occurred'): string {
+  const fetchError = error as { name?: string, statusCode?: number, response?: unknown } | null
+  if (fetchError?.name === 'FetchError') {
+    // No response at all: network drop, CORS-blocked proxy error, or server restarting.
+    // ofetch's own message ("[POST] <url>: <no response> Failed to fetch") is not for users.
+    if (!fetchError.statusCode && !fetchError.response) {
+      return 'We couldn\'t reach the server. Please check your connection and try again.'
+    }
+    if (fetchError.statusCode && fetchError.statusCode >= 500) {
+      return 'Something went wrong on our end. Please try again in a moment.'
+    }
+  }
+
   const data = (error as Record<string, unknown> & { data?: Record<string, unknown> })?.data
   const details = typeof data?.details === 'string' && data.details.trim() ? data.details : null
   const message =
