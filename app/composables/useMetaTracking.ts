@@ -163,7 +163,7 @@ export function useMetaTracking(options: MetaTrackingOptions = {}) {
   }
 
   function trackRylsLeadInBrowser(lead: RylsMetaLead) {
-    const pixels = lead.pixelIds.length ? lead.pixelIds : [config.public.scripts.metaPixel.id, metaPixel2Id]
+    const pixels = [config.public.scripts.metaPixel.id, metaPixel2Id]
     for (const pixelId of new Set(pixels.filter(Boolean))) {
       defaultPixelProxy?.fbq('trackSingle', pixelId, 'Lead', {
         content_name: 'RYLS Registration',

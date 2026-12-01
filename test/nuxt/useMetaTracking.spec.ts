@@ -52,10 +52,11 @@ describe('useMetaTracking', () => {
     const fbq = vi.fn()
     const { trackRylsLeadInBrowser } = useMetaTracking({ pixelProxy: { fbq } as never })
 
-    trackRylsLeadInBrowser({ eventId: 'server-lead', pixelIds: ['first', 'second'] })
+    const config = useRuntimeConfig()
+    trackRylsLeadInBrowser({ eventId: 'server-lead', pixelIds: ['only-capi-pixel'] })
 
-    expect(fbq).toHaveBeenCalledWith('trackSingle', 'first', 'Lead', expect.any(Object), { eventID: 'server-lead' })
-    expect(fbq).toHaveBeenCalledWith('trackSingle', 'second', 'Lead', expect.any(Object), { eventID: 'server-lead' })
+    expect(fbq).toHaveBeenCalledWith('trackSingle', config.public.scripts.metaPixel.id, 'Lead', expect.any(Object), { eventID: 'server-lead' })
+    expect(fbq).toHaveBeenCalledWith('trackSingle', config.public.metaPixel2Id, 'Lead', expect.any(Object), { eventID: 'server-lead' })
     expect($fetch).not.toHaveBeenCalled()
   })
 
