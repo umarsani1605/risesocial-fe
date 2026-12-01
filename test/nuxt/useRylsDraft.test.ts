@@ -79,20 +79,6 @@ describe('useRylsDraft', () => {
       expect(wrapper.vm.resumeToken).toBe('new-token-abc')
     })
 
-    it('forwards the Meta receipt only when the server returns one', async () => {
-      const receipt = { eventId: 'lead-id', pixelIds: ['pixel-id'] }
-      const data = { resumeToken: 'draft-token', currentStep: 2, savedAt: '' }
-      mockApi.mockResolvedValueOnce({ success: true, data: { ...data, metaLead: receipt } })
-      mockApi.mockResolvedValueOnce({ success: true, data })
-      const wrapper = await mountSuspended(makeWrapper())
-      const onMetaLead = vi.fn()
-
-      await wrapper.vm.saveDraft(2, {}, 'test@test.com', undefined, onMetaLead)
-      await wrapper.vm.saveDraft(2, {}, 'test@test.com', undefined, onMetaLead)
-
-      expect(onMetaLead).toHaveBeenCalledExactlyOnceWith(receipt)
-    })
-
     it('mengembalikan false (bukan throw) jika API error', async () => {
       mockApi.mockRejectedValue(new Error('fail'))
       const wrapper = await mountSuspended(makeWrapper())

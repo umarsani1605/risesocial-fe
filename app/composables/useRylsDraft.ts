@@ -1,19 +1,15 @@
-import type { RylsMetaLead } from './useMetaTracking'
-
 interface DraftPayload {
   email: string
   resumeToken?: string
   step: number
   formData: Record<string, unknown>
   scholarshipType?: string
-  tracking?: Record<string, string | undefined>
 }
 
 interface DraftResponse {
   resumeToken: string
   currentStep: number
   savedAt: string
-  metaLead?: RylsMetaLead
 }
 
 interface DraftData {
@@ -70,7 +66,6 @@ export const useRylsDraft = () => {
     formData: Record<string, unknown>,
     email: string,
     scholarshipType?: string,
-    onMetaLead?: (lead: RylsMetaLead) => void,
   ): Promise<boolean> => {
     isDraftSaving.value = true
     draftError.value = null
@@ -78,7 +73,6 @@ export const useRylsDraft = () => {
       const body: DraftPayload = { email, step, formData: serializeDraftFormData(formData) }
       if (resumeToken.value) body.resumeToken = resumeToken.value
       if (scholarshipType) body.scholarshipType = scholarshipType
-      if (onMetaLead) body.tracking = getRylsLeadContext()
 
       const response = await api<{ success: boolean; data: DraftResponse }>('/ryls/registrations/draft', {
         method: 'POST',
@@ -97,13 +91,6 @@ export const useRylsDraft = () => {
         })
       }
 
-      if (response?.success === true && response.data?.metaLead && onMetaLead) {
-        try {
-          onMetaLead(response.data.metaLead)
-        } catch {
-          // The saved form and server tracking do not depend on the browser Pixel.
-        }
-      }
       return response?.success === true
     }
     catch (error: unknown) {

@@ -11,7 +11,6 @@ const store = useRylsRegistration()
 const router = useRouter()
 const toast = useToast()
 const { saveDraft, loadDraft, isDraftLoading, draftError } = useRylsDraft()
-const { trackRylsLeadInBrowser } = useMetaTracking()
 const hasDraftRestored = ref(false)
 const isSavingDraft = ref(false)
 const isRestoreReady = ref(false)
@@ -204,7 +203,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
   isSavingDraft.value = true
   try {
-    const saved = await saveDraft(2, { step1: values }, values.email, values.scholarshipType, trackRylsLeadInBrowser)
+    const saved = await saveDraft(2, { step1: values }, values.email, values.scholarshipType)
     if (!saved) {
       toast.add({ title: draftError.value ?? 'Failed to save registration', color: 'error' })
       return

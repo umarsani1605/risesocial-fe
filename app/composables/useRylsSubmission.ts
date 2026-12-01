@@ -17,6 +17,7 @@ interface SubmissionResponse {
 
 export const useRylsSubmission = () => {
   const { api } = useApi()
+  const { trackRylsLeadInBrowser } = useMetaTracking()
   const isSubmitting = ref(false)
   const submissionError = ref<string | null>(null)
   const submissionSuccess = ref(false)
@@ -61,6 +62,7 @@ export const useRylsSubmission = () => {
       }
 
       if (resumeToken) body.resumeToken = resumeToken
+      body.tracking = getRylsLeadContext()
 
       // Send request to unified endpoint
       const response = await api<SubmissionResponse>('/ryls/registrations/submit', {
@@ -70,6 +72,15 @@ export const useRylsSubmission = () => {
 
       if (!response.success) {
         throw new Error(response.message || 'Failed to submit registration')
+      }
+
+      const lead = response.data?.metaLead as import('./useMetaTracking').RylsMetaLead | undefined
+      if (lead) {
+        try {
+          trackRylsLeadInBrowser(lead)
+        } catch {
+          // The registration is already saved.
+        }
       }
 
       // Handle success

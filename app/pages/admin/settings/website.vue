@@ -146,7 +146,7 @@ async function onSubmit() {
           :model-value="rylsLeadEnabled ?? false"
           :disabled="rylsLeadEnabled === null || rylsLeadSaving"
           label="Prospect (Meta Lead)"
-          description="Send a Lead to Meta after the first RYLS contact form is saved."
+          description="Send a Lead to Meta when the final RYLS form is saved."
           @update:model-value="setRylsLeadEnabled"
         />
       </div>
