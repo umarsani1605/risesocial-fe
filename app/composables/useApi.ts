@@ -24,7 +24,26 @@ export const useApi = () => {
 
       options.headers = headers
     },
-    async onResponseError({ response }) {
+    // Failures are caught by callers, so posthog-js exception autocapture never sees them.
+    onRequestError({ request, options, error }) {
+      if (!import.meta.client) return
+      capturePostHogEvent('api.request_failed', apiFailureProperties({
+        request: String(request),
+        method: options.method,
+        error,
+        online: navigator.onLine
+      }))
+    },
+    async onResponseError({ request, options, response }) {
+      if (import.meta.client && response.status >= 500) {
+        capturePostHogEvent('api.request_failed', apiFailureProperties({
+          request: String(request),
+          method: options.method,
+          status: response.status,
+          online: navigator.onLine
+        }))
+      }
+
       if (response.status === 401) {
         token.value = null
         resetPostHogUser()

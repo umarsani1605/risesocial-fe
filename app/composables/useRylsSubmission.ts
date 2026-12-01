@@ -84,8 +84,7 @@ export const useRylsSubmission = () => {
     }
     catch (error: unknown) {
       // Handle error
-      const message = error instanceof Error ? error.message : 'Failed to submit registration'
-      submissionError.value = message
+      submissionError.value = getApiErrorMessage(error, 'Failed to submit registration')
       return false
     }
     finally {

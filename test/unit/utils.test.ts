@@ -8,6 +8,7 @@ import {
   formatSalary,
   formatPrice,
   getApiErrorMessage,
+  apiFailureProperties,
   computeModuleStatus
 } from '../../app/utils/index'
 import { cohortEditSchema } from '../../app/schemas/cohort'
@@ -284,6 +285,45 @@ describe('getApiErrorMessage', () => {
     expect(getApiErrorMessage({}, 'Oops!')).toBe('Oops!')
   })
 
+  // ofetch FetchError shapes: no response (network/CORS/proxy drop) and 5xx
+  const fetchError = (message: string, extra: Record<string, unknown> = {}) =>
+    Object.assign(new Error(message), { name: 'FetchError', ...extra })
+
+  it('hides the raw ofetch message when the request got no response', () => {
+    const error = fetchError('[POST] "https://api.risesocial.org/auth/login": <no response> Failed to fetch')
+    expect(getApiErrorMessage(error)).toBe(
+      'We couldn\'t reach the server. Please check your connection and try again.'
+    )
+  })
+
+  it('hides proxy 5xx pages that carry no JSON message', () => {
+    const error = fetchError('[POST] "https://api.risesocial.org/auth/login": 502 Bad Gateway', {
+      statusCode: 502,
+      data: '<html>502 Bad Gateway</html>'
+    })
+    expect(getApiErrorMessage(error)).toBe('Something went wrong on our end. Please try again in a moment.')
+  })
+
+  it('replaces the backend generic 500 message with a friendly one', () => {
+    const error = fetchError('[GET] "https://api.risesocial.org/x": 500 Internal Server Error', {
+      statusCode: 500,
+      data: { success: false, message: 'Internal Server Error' }
+    })
+    expect(getApiErrorMessage(error)).toBe('Something went wrong on our end. Please try again in a moment.')
+  })
+
+  it('keeps the backend message for 4xx responses', () => {
+    const error = fetchError('[POST] "https://api.risesocial.org/auth/login": 401 Unauthorized', {
+      statusCode: 401,
+      data: { success: false, message: 'Invalid email or password' }
+    })
+    expect(getApiErrorMessage(error)).toBe('Invalid email or password')
+  })
+
+  it('keeps the message of a plain Error thrown by app code', () => {
+    expect(getApiErrorMessage(new Error('Failed to submit registration'))).toBe('Failed to submit registration')
+  })
+
   it('returns a custom fallback when error.data exists but message is missing', () => {
     const error = { data: {} }
     expect(getApiErrorMessage(error, 'No message')).toBe('No message')
@@ -370,5 +410,42 @@ describe('cohortEditSchema', () => {
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.message).toBe('Please set the start date before the end date')
     expect(result.error?.issues[0]?.path).toEqual(['end_date'])
+  })
+})
+
+// ---------------------------------------------------------------------------
+// apiFailureProperties
+// ---------------------------------------------------------------------------
+
+describe('apiFailureProperties', () => {
+  it('describes a request that got no response', () => {
+    expect(apiFailureProperties({
+      request: '/uploads/payment-proof?x=1',
+      method: 'post',
+      error: new TypeError('Failed to fetch'),
+      online: true
+    })).toEqual({
+      kind: 'no_response',
+      method: 'POST',
+      path: '/uploads/payment-proof',
+      status_code: null,
+      error_message: 'Failed to fetch',
+      browser_online: true
+    })
+  })
+
+  it('describes a 5xx response and defaults the method to GET', () => {
+    expect(apiFailureProperties({ request: '/auth/me', status: 502, online: true })).toMatchObject({
+      kind: 'server_error',
+      method: 'GET',
+      path: '/auth/me',
+      status_code: 502,
+      error_message: null
+    })
+  })
+
+  it('keeps only the path of an absolute URL', () => {
+    expect(apiFailureProperties({ request: 'https://api.risesocial.org/auth/login?next=/x', method: 'POST', status: 500 }).path)
+      .toBe('/auth/login')
   })
 })
