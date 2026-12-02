@@ -28,7 +28,6 @@ const form = reactive<WebsiteSettingsValues>({
 })
 const loading = ref(true)
 const saving = ref(false)
-
 async function loadKey<T>(key: string): Promise<T | null> {
   try {
     const res = await api<ApiResponse<{ key: string; value: T | null } | null>>(

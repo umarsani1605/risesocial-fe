@@ -15,6 +15,7 @@ describe('useMetaTracking', () => {
     const fbq = vi.fn()
     const { trackMetaEvent } = useMetaTracking({
       pixelProxy: { fbq } as never,
+      apiBaseUrl: 'https://api.example.test',
       eventIdFactory: () => 'event-123'
     })
 
@@ -34,6 +35,7 @@ describe('useMetaTracking', () => {
     )
     expect($fetch).toHaveBeenCalledWith('/tracking/event', {
       method: 'POST',
+      baseURL: 'https://api.example.test',
       body: expect.objectContaining({
         event_name: 'Lead',
         event_id: 'event-123',
@@ -46,10 +48,23 @@ describe('useMetaTracking', () => {
     })
   })
 
+  it('sends the backend-issued lead to the browser without posting a second CAPI event', () => {
+    const fbq = vi.fn()
+    const { trackRylsLeadInBrowser } = useMetaTracking({ pixelProxy: { fbq } as never })
+
+    const config = useRuntimeConfig()
+    trackRylsLeadInBrowser({ eventId: 'server-lead', pixelIds: ['only-capi-pixel'] })
+
+    expect(fbq).toHaveBeenCalledWith('trackSingle', config.public.scripts.metaPixel.id, 'Lead', expect.any(Object), { eventID: 'server-lead' })
+    expect(fbq).toHaveBeenCalledWith('trackSingle', config.public.metaPixel2Id, 'Lead', expect.any(Object), { eventID: 'server-lead' })
+    expect($fetch).not.toHaveBeenCalled()
+  })
+
   it('sends academy events to a specific pixel id', async () => {
     const fbq = vi.fn()
     const { trackMetaEvent } = useMetaTracking({
       pixelProxy: { fbq } as never,
+      apiBaseUrl: 'https://api.example.test',
       eventIdFactory: () => 'academy-event-123'
     })
 
@@ -70,6 +85,7 @@ describe('useMetaTracking', () => {
     )
     expect($fetch).toHaveBeenCalledWith('/tracking/event', {
       method: 'POST',
+      baseURL: 'https://api.example.test',
       body: expect.objectContaining({
         event_name: 'Purchase',
         event_id: 'TRX-001',

@@ -10,7 +10,7 @@ useHead({ bodyAttrs: { class: 'ryls-blue-theme' } })
 const store = useRylsRegistration()
 const router = useRouter()
 const toast = useToast()
-const { saveDraft, loadDraft, isDraftLoading } = useRylsDraft()
+const { saveDraft, loadDraft, isDraftLoading, draftError } = useRylsDraft()
 const hasDraftRestored = ref(false)
 const isSavingDraft = ref(false)
 const isRestoreReady = ref(false)
@@ -183,6 +183,7 @@ function onWhatsappInput(e: Event) {
 }
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
+  if (isSavingDraft.value) return
   const values = event.data
 
   store.setStep1({
@@ -202,7 +203,11 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
   isSavingDraft.value = true
   try {
-    await saveDraft(2, { step1: values }, values.email, values.scholarshipType)
+    const saved = await saveDraft(2, { step1: values }, values.email, values.scholarshipType)
+    if (!saved) {
+      toast.add({ title: draftError.value ?? 'Failed to save registration', color: 'error' })
+      return
+    }
   }
   catch (error: unknown) {
     toast.add({ title: getApiErrorMessage(error, 'An error occurred'), color: 'error' })

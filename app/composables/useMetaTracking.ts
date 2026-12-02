@@ -1,3 +1,8 @@
+export interface RylsMetaLead {
+  eventId: string
+  pixelIds: string[]
+}
+
 type MetaPixelProxy = ReturnType<typeof useScriptMetaPixel>['proxy']
 
 type MetaEventName =
@@ -50,7 +55,39 @@ function getCookieValue(name: string) {
     .find(item => item.startsWith(`${name}=`))
 
   if (!cookie) return undefined
-  return decodeURIComponent(cookie.slice(name.length + 1))
+  try {
+    return decodeURIComponent(cookie.slice(name.length + 1))
+  } catch {
+    return undefined
+  }
+}
+
+export function getRylsLeadContext() {
+  if (!import.meta.client) return undefined
+
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+  const params = new URLSearchParams(window.location.search)
+  const selectUtm = (get: (key: string) => unknown): Record<string, string> => Object.fromEntries(keys.flatMap((key) => {
+    const raw = get(key)
+    const value = typeof raw === 'string' ? raw.trim().slice(0, 255) : ''
+    return value ? [[key, value]] : []
+  }))
+  const current = selectUtm(key => params.get(key))
+
+  let utm = current
+  try {
+    const stored = sessionStorage.getItem('ryls-2027-utm')
+    if (stored) {
+      const saved = JSON.parse(stored) as Record<string, unknown> | null
+      utm = { ...current, ...selectUtm(key => saved?.[key]) }
+    } else if (Object.keys(current).length) {
+      sessionStorage.setItem('ryls-2027-utm', JSON.stringify(current))
+    }
+  } catch {
+    // Tracking can still use the current URL when storage is unavailable.
+  }
+
+  return { ...utm, fbp: getCookieValue('_fbp')?.slice(0, 255), fbc: getCookieValue('_fbc')?.slice(0, 255) }
 }
 
 function getCurrentUrl() {
@@ -125,5 +162,15 @@ export function useMetaTracking(options: MetaTrackingOptions = {}) {
     return eventId
   }
 
-  return { trackMetaEvent }
+  function trackRylsLeadInBrowser(lead: RylsMetaLead) {
+    const pixels = [config.public.scripts.metaPixel.id, metaPixel2Id]
+    for (const pixelId of new Set(pixels.filter(Boolean))) {
+      defaultPixelProxy?.fbq('trackSingle', pixelId, 'Lead', {
+        content_name: 'RYLS Registration',
+        content_category: 'RYLS'
+      }, { eventID: lead.eventId })
+    }
+  }
+
+  return { trackMetaEvent, trackRylsLeadInBrowser }
 }
